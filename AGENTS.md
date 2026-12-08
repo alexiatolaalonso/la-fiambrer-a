@@ -38,4 +38,4 @@ use the editor.
 - Tariffs and week costs are admin-only at the database level (tarifa RLS, costos_semana check); encargado sees neither, so UI must not depend on them for staff.
 - Planner shows a 'Conflicto de edición' banner with Recargar on stale revision instead of auto-refreshing, so the manager knows their change was not saved.
 - Encargado supplement (parametros.suplemento_encargado) is a fraction applied to the tariff (tariff × (1+pct)) inside _costos_semana for people whose skill starts with 'encargad'; why: keeps panel and CSV costs reconciled in SQL.
-- `.env` is not versioned (gitignored); only `.env.example` with placeholder values lives in the repo; why: keep credentials out of git.
+- `.env` must stay tracked (published builds only include committed files) and holds only public values; `.env.example` documents placeholders; the service_role key never goes in either.

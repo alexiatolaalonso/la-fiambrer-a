@@ -49,4 +49,4 @@ Configuración → «Reiniciar datos» restaura el escenario de ejemplo. Los dat
 `bunx vitest run`: reglas de descanso faltante, horas que cruzan medianoche, cobertura, indicadores sin datos, conciliación del CSV y .ics.
 
 ## Variables de entorno
-`.env` no se guarda en el repositorio. Para trabajar fuera de Lovable, copia `.env.example` a `.env` y rellena los valores de tu proyecto. Nunca pongas la clave service_role en ese archivo.
+`.env` solo contiene valores públicos (dirección del proyecto y clave pública) y debe quedarse en el repositorio para que la app publicada funcione. `.env.example` documenta las variables con valores de prueba. Nunca pongas la clave service_role en ese archivo.
