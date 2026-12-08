@@ -15,6 +15,8 @@ const ENLACES = [
   { to: "/planificador", label: "Planificador", roles: ["admin", "encargado"] },
   { to: "/costos", label: "Costos", roles: ["admin"] },
   { to: "/solicitudes", label: "Solicitudes", roles: ["admin", "encargado"] },
+  { to: "/comparacion-planes", label: "Comparación", roles: ["admin", "encargado"] },
+  { to: "/revision-excepciones", label: "Excepciones", roles: ["admin", "encargado"] },
   { to: "/configuracion", label: "Configuración", roles: ["admin"] },
   { to: "/mis-turnos", label: "Mis turnos", roles: ["equipo"] },
 ] as const;

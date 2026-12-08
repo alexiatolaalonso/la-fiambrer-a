@@ -11,10 +11,12 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthenticatedComparacionPlanesRouteImport } from './routes/_authenticated/comparacion-planes'
 import { Route as AuthenticatedConfiguracionRouteImport } from './routes/_authenticated/configuracion'
 import { Route as AuthenticatedCostosRouteImport } from './routes/_authenticated/costos'
 import { Route as AuthenticatedMisTurnosRouteImport } from './routes/_authenticated/mis-turnos'
 import { Route as AuthenticatedPlanificadorRouteImport } from './routes/_authenticated/planificador'
+import { Route as AuthenticatedRevisionExcepcionesRouteImport } from './routes/_authenticated/revision-excepciones'
 import { Route as AuthenticatedSolicitudesRouteImport } from './routes/_authenticated/solicitudes'
 
 const IndexRoute = IndexRouteImport.update({
@@ -26,6 +28,12 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedComparacionPlanesRoute =
+  AuthenticatedComparacionPlanesRouteImport.update({
+    id: '/comparacion-planes',
+    path: '/comparacion-planes',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedConfiguracionRoute =
   AuthenticatedConfiguracionRouteImport.update({
     id: '/configuracion',
@@ -48,6 +56,12 @@ const AuthenticatedPlanificadorRoute =
     path: '/planificador',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedRevisionExcepcionesRoute =
+  AuthenticatedRevisionExcepcionesRouteImport.update({
+    id: '/revision-excepciones',
+    path: '/revision-excepciones',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedSolicitudesRoute =
   AuthenticatedSolicitudesRouteImport.update({
     id: '/solicitudes',
@@ -57,55 +71,67 @@ const AuthenticatedSolicitudesRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/comparacion-planes': typeof AuthenticatedComparacionPlanesRoute
   '/configuracion': typeof AuthenticatedConfiguracionRoute
   '/costos': typeof AuthenticatedCostosRoute
   '/mis-turnos': typeof AuthenticatedMisTurnosRoute
   '/planificador': typeof AuthenticatedPlanificadorRoute
+  '/revision-excepciones': typeof AuthenticatedRevisionExcepcionesRoute
   '/solicitudes': typeof AuthenticatedSolicitudesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/comparacion-planes': typeof AuthenticatedComparacionPlanesRoute
   '/configuracion': typeof AuthenticatedConfiguracionRoute
   '/costos': typeof AuthenticatedCostosRoute
   '/mis-turnos': typeof AuthenticatedMisTurnosRoute
   '/planificador': typeof AuthenticatedPlanificadorRoute
+  '/revision-excepciones': typeof AuthenticatedRevisionExcepcionesRoute
   '/solicitudes': typeof AuthenticatedSolicitudesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/_authenticated/comparacion-planes': typeof AuthenticatedComparacionPlanesRoute
   '/_authenticated/configuracion': typeof AuthenticatedConfiguracionRoute
   '/_authenticated/costos': typeof AuthenticatedCostosRoute
   '/_authenticated/mis-turnos': typeof AuthenticatedMisTurnosRoute
   '/_authenticated/planificador': typeof AuthenticatedPlanificadorRoute
+  '/_authenticated/revision-excepciones': typeof AuthenticatedRevisionExcepcionesRoute
   '/_authenticated/solicitudes': typeof AuthenticatedSolicitudesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/comparacion-planes'
     | '/configuracion'
     | '/costos'
     | '/mis-turnos'
     | '/planificador'
+    | '/revision-excepciones'
     | '/solicitudes'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/comparacion-planes'
     | '/configuracion'
     | '/costos'
     | '/mis-turnos'
     | '/planificador'
+    | '/revision-excepciones'
     | '/solicitudes'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
+    | '/_authenticated/comparacion-planes'
     | '/_authenticated/configuracion'
     | '/_authenticated/costos'
     | '/_authenticated/mis-turnos'
     | '/_authenticated/planificador'
+    | '/_authenticated/revision-excepciones'
     | '/_authenticated/solicitudes'
   fileRoutesById: FileRoutesById
 }
@@ -129,6 +155,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/'
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/comparacion-planes': {
+      id: '/_authenticated/comparacion-planes'
+      path: '/comparacion-planes'
+      fullPath: '/comparacion-planes'
+      preLoaderRoute: typeof AuthenticatedComparacionPlanesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/configuracion': {
       id: '/_authenticated/configuracion'
@@ -158,6 +191,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPlanificadorRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/revision-excepciones': {
+      id: '/_authenticated/revision-excepciones'
+      path: '/revision-excepciones'
+      fullPath: '/revision-excepciones'
+      preLoaderRoute: typeof AuthenticatedRevisionExcepcionesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/solicitudes': {
       id: '/_authenticated/solicitudes'
       path: '/solicitudes'
@@ -169,18 +209,22 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedComparacionPlanesRoute: typeof AuthenticatedComparacionPlanesRoute
   AuthenticatedConfiguracionRoute: typeof AuthenticatedConfiguracionRoute
   AuthenticatedCostosRoute: typeof AuthenticatedCostosRoute
   AuthenticatedMisTurnosRoute: typeof AuthenticatedMisTurnosRoute
   AuthenticatedPlanificadorRoute: typeof AuthenticatedPlanificadorRoute
+  AuthenticatedRevisionExcepcionesRoute: typeof AuthenticatedRevisionExcepcionesRoute
   AuthenticatedSolicitudesRoute: typeof AuthenticatedSolicitudesRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedComparacionPlanesRoute: AuthenticatedComparacionPlanesRoute,
   AuthenticatedConfiguracionRoute: AuthenticatedConfiguracionRoute,
   AuthenticatedCostosRoute: AuthenticatedCostosRoute,
   AuthenticatedMisTurnosRoute: AuthenticatedMisTurnosRoute,
   AuthenticatedPlanificadorRoute: AuthenticatedPlanificadorRoute,
+  AuthenticatedRevisionExcepcionesRoute: AuthenticatedRevisionExcepcionesRoute,
   AuthenticatedSolicitudesRoute: AuthenticatedSolicitudesRoute,
 }
 
