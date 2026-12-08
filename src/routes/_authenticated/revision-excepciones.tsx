@@ -53,7 +53,7 @@ function Excepciones() {
   }
   for (const a of extra.data!.ajustes) filas.push({ tipo: "Ajuste tras cierre", tono: "alerta", quien: ali(turnos.find((t) => t.id === a.turno_id)?.persona_id ?? ""), cuando: tDesc(a.turno_id), detalle: `${a.horas > 0 ? "+" : ""}${a.horas} h · ${a.motivo}` });
   for (const a of extra.data!.ausencias) filas.push({ tipo: a.estado === "aprobada" ? "Ausencia aprobada" : "Ausencia rechazada", tono: a.estado === "aprobada" ? "success" : "muted", quien: ali(a.persona_id), cuando: etiquetaAusencia(a.semana_id, a.dia, a.franja), detalle: a.motivo_rechazo ?? a.motivo });
-  for (const i of extra.data!.intercambios) filas.push({ tipo: i.estado === "aprobada" ? "Intercambio aprobado" : "Intercambio rechazado", tono: i.estado === "aprobada" ? "success" : "muted", quien: `${ali(i.persona_a)} ⇄ ${ali(i.persona_b)}`, cuando: tDesc(i.turno_a), detalle: i.motivo_rechazo ?? i.nota });
+  for (const i of extra.data!.intercambios) filas.push({ tipo: i.estado === "aprobado" ? "Intercambio aprobado" : "Intercambio rechazado", tono: i.estado === "aprobado" ? "success" : "muted", quien: `${ali(i.persona_a)} ⇄ ${ali(i.persona_b)}`, cuando: tDesc(i.turno_a), detalle: i.motivo_rechazo ?? i.nota });
 
   const tipos = Array.from(new Set(filas.map((f) => f.tipo)));
   const vis = filtro === "todas" ? filas : filas.filter((f) => f.tipo === filtro);
