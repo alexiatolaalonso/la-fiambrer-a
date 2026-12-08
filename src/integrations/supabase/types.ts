@@ -24,6 +24,7 @@ export type Database = {
           semana_id: string
           turno_id: string
         }
+        ComputedFields: never
         Insert: {
           creado_en?: string
           horas: number
@@ -72,6 +73,7 @@ export type Database = {
           resuelto_en: string | null
           semana_id: string
         }
+        ComputedFields: never
         Insert: {
           creado_en?: string
           dia: number
@@ -116,15 +118,16 @@ export type Database = {
       comando: {
         Row: {
           creado_en: string
-          datos: Json
+          datos: NonNullable<Json>
           id: string
           resultado: Json | null
           tipo: string
           usuario: string | null
         }
+        ComputedFields: never
         Insert: {
           creado_en?: string
-          datos: Json
+          datos: NonNullable<Json>
           id: string
           resultado?: Json | null
           tipo: string
@@ -132,7 +135,7 @@ export type Database = {
         }
         Update: {
           creado_en?: string
-          datos?: Json
+          datos?: NonNullable<Json>
           id?: string
           resultado?: Json | null
           tipo?: string
@@ -157,12 +160,13 @@ export type Database = {
           ts_fin: string | null
           ts_inicio: string | null
         }
+        ComputedFields: never
         Insert: {
           cobertura_minima?: number
           cupo_maximo?: number
           dia: number
           etiqueta?: string | null
-          fecha?: string | null
+          fecha?: never
           fin: string
           habilidad_requerida?: string | null
           id?: string
@@ -170,15 +174,15 @@ export type Database = {
           local_id: string
           puesto_id: string
           semana_id: string
-          ts_fin?: string | null
-          ts_inicio?: string | null
+          ts_fin?: never
+          ts_inicio?: never
         }
         Update: {
           cobertura_minima?: number
           cupo_maximo?: number
           dia?: number
           etiqueta?: string | null
-          fecha?: string | null
+          fecha?: never
           fin?: string
           habilidad_requerida?: string | null
           id?: string
@@ -186,8 +190,8 @@ export type Database = {
           local_id?: string
           puesto_id?: string
           semana_id?: string
-          ts_fin?: string | null
-          ts_inicio?: string | null
+          ts_fin?: never
+          ts_inicio?: never
         }
         Relationships: [
           {
@@ -227,6 +231,7 @@ export type Database = {
           turno_a: string
           turno_b: string | null
         }
+        ComputedFields: never
         Insert: {
           creado_en?: string
           estado?: string
@@ -296,6 +301,7 @@ export type Database = {
           id: string
           nombre: string
         }
+        ComputedFields: never
         Insert: {
           id: string
           nombre: string
@@ -311,6 +317,7 @@ export type Database = {
           dia: number
           persona_id: string
         }
+        ComputedFields: never
         Insert: {
           dia: number
           persona_id: string
@@ -345,6 +352,7 @@ export type Database = {
           suplemento_encargado: number
           tope_semanal_default: number
         }
+        ComputedFields: never
         Insert: {
           comida_desde_h?: number
           comida_min?: number
@@ -386,6 +394,7 @@ export type Database = {
           locales: string[]
           tope_semanal: number
         }
+        ComputedFields: never
         Insert: {
           alias: string
           email: string
@@ -410,6 +419,7 @@ export type Database = {
           id: string
           nombre: string
         }
+        ComputedFields: never
         Insert: {
           habilidad_requerida?: string | null
           id: string
@@ -430,6 +440,7 @@ export type Database = {
           publicada_en: string | null
           revision: number
         }
+        ComputedFields: never
         Insert: {
           cerrada_en?: string | null
           estado?: string
@@ -454,6 +465,7 @@ export type Database = {
           puesto_id: string
           vigente_desde: string
         }
+        ComputedFields: never
         Insert: {
           creado_en?: string
           id?: number
@@ -490,6 +502,7 @@ export type Database = {
           persona_id: string
           tarifa_aplicada: number
         }
+        ComputedFields: never
         Insert: {
           costo_congelado?: number | null
           creado_en?: string
@@ -542,6 +555,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -628,13 +642,14 @@ export type Database = {
         Returns: Json
       }
       equipo_alias: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           alias: string
           id: string
         }[]
       }
-      es_staff: { Args: never; Returns: boolean }
+      es_staff: { Args: Record<PropertyKey, never>; Returns: boolean }
+      franja_visible_equipo: { Args: { _franja: string }; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -643,8 +658,8 @@ export type Database = {
         Returns: boolean
       }
       horas_pagadas: { Args: { _fin: string; _ini: string }; Returns: number }
-      persona_actual: { Args: never; Returns: string }
-      reiniciar_demo: { Args: never; Returns: undefined }
+      persona_actual: { Args: Record<PropertyKey, never>; Returns: string }
+      reiniciar_demo: { Args: Record<PropertyKey, never>; Returns: undefined }
       tarifa_vigente: {
         Args: { _fecha: string; _puesto: string }
         Returns: number
